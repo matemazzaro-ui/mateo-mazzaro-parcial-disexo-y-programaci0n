@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería Digital | Mateo Mazzaro</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Helvetica', Arial, sans-serif; 
+            background-color: #ffffff; 
+            color: #1a1a1a; 
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('imagenes/header.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: #111;
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            border-bottom: 8px solid #e63232;
+        }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -2px; }
+        .hero p { text-transform: uppercase; letter-spacing: 3px; opacity: 0.8; margin-top: 10px; }
+
+        #info { padding: 80px 20px; background-color: #fff; }
+        .contenedor { max-width: 850px; margin: 0 auto; }
+        .imagen-concepto { 
+            width: 100%; 
+            height: 400px; 
+            object-fit: cover; 
+            background-color: #eee; 
+            margin-bottom: 30px; 
+            border-radius: 4px;
+        }
+        h2 { font-size: 2.2rem; margin-bottom: 20px; border-left: 6px solid #e63232; padding-left: 15px; }
+
+        #interactivo { 
+            position: relative; 
+            width: 100%; 
+            height: 550px; 
+            background-color: #f8f8f8; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            overflow: hidden;
+        }
+
+        footer { background-color: #111; color: #777; padding: 60px 20px; border-top: 5px solid #e63232; }
+        .footer-grid { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            gap: 30px;
+        }
+        .autor { display: flex; align-items: center; gap: 20px; }
+        .foto-perfil { 
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            background-color: #333; 
+            border: 2px solid #e63232;
+        }
+        .autor-texto h3 { color: white; margin-bottom: 5px; }
+        
+        .btn { 
+            display: inline-block; 
+            margin-top: 30px; 
+            padding: 12px 35px; 
+            border: 2px solid #e63232; 
+            color: #e63232; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover { background: #e63232; color: white; }
+    </style>
+</head>
+<body>
+
+    <header id="inicio">
+        <div class="hero">
+            <h1>LIBRERÍA DIGITAL BALDUINO IV</h1>
+            <p>Establecimiento comercial dedicado principalmente a la venta de libros</p>
+            <a href="#info" class="btn">Explorar Concepto</a>
+        </div>
+    </header>
+
+    <section id="info">
+    <div class="contenedor">
+        <img src="Librería Vaudino/Lecciones_Sabiduria_Mateo Mazzaro.jpg" alt="Sabiduría Eterna" class="imagen-concepto">
+        
+        <h2>Origenes del Pensamiento Universal</h2>
+        <p class="texto-intro">
+            Este espacio rinde homenaje al origen del conocimiento. 
+            Nuestra colección contiene desde los eventos de civilizaciones antiguas hasta los tratados que rigen el mundo moderno.
+        </p>
+        
+        <p><strong>- El Relato de la Humanidad:</strong> Contiene temas de la Novela Negra, la Ficción, el Romance y la Épica Histórica.</p>
+        <p><strong>- El Legado del ser humano:</strong> Un area llenas de Biografías, Historia, Filosofía y Derecho.</p>
+        <p><strong>- Ciencia y Formación:</strong> Tratos de Salud, Geografía, y una sección Infantil para los más pequeños.</p>
+    </div>
+</section>
+
+    <main id="interactivo">
+        </main>
+
+    <footer id="nosotros">
+        <div class="footer-grid">
+            <div class="autor">
+                <img src="Librería Vaudino/Mi Persona.jpeg" alt="Mateo Mazzaro" class="foto-perfil">
+                <div class="autor-texto">
+                    <h3>Mateo Mazzaro</h3>
+                    <p>Diseño Multimedia | Universidad Da Vinci</p>
+                </div>
+            </div>
+            <div class="info-catedra">
+                <p><strong>Cátedra:</strong> Omar Toyos</p>
+                <p><strong>Materia:</strong> Diseño y Programación Web I</p>
+                <p>2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let categorias = ["FICCIÓN", "NOVELA NEGRA", "HISTÓRIA", "FILOSOFÍA", "ROMANCE", "SALUD", "DERECHO", "GEOGRAFÍA", "BIOGRAFÍAS"];
+        let paleta;
+
+function setup() {
+    let canvas = createCanvas(windowWidth, 550);
+    canvas.parent('interactivo');
+    
+    paleta = [
+        color(230, 50, 50, 150), 
+        color(50, 100, 200, 150), 
+        color(100, 0, 100, 50),
+        color(50, 100, 0, 0),
+        color(245, 200, 50, 150),
+        color(0, 50, 100, 0),
+        color(20, 20, 20, 110)
+    ];
+    
+    background(255);
+    frameRate(15); 
+}
+
+function draw() {
+    background(255, 40); 
+
+    for (let i = 0; i < 6; i++) {
+        let w = random(60, 250);
+        let h = random(40, 180);
+        let x = random(width);
+        let y = random(height);
+        let col = random(paleta);
+
+        noStroke();
+        fill(col);
+        
+        rect(x - w/2, y - h/2, w, h); 
+    }
+
+    let cicloTotal = 70;
+    let tiempoActual = frameCount % cicloTotal;
+    let indiceActual = floor(frameCount / cicloTotal) % categorias.length;
+
+    let opacidad;
+    if (tiempoActual < cicloTotal / 2) {
+        opacidad = map(tiempoActual, 0, cicloTotal / 2, 0, 255); 
+    } else {
+        opacidad = map(tiempoActual, cicloTotal / 2, cicloTotal, 255, 0); 
+    }
+
+    fill(255);
+    noStroke();
+    rectMode(CENTER);
+
+    let altoRect = width > 700 ? 120 : 60;
+    rect(width / 2, height / 2, width, altoRect);
+    
+    rectMode(CORNER); 
+
+    fill(0, 0, 0, opacidad);
+    textSize(width > 700 ? 80 : 35);
+    textAlign(CENTER, CENTER);
+    textStyle(BOLD);
+    text(categorias[indiceActual], width / 2, height / 2);
+}
+
+function windowResized() {
+    resizeCanvas(windowWidth, 550);
+}
+    </script>
+</body>
+</html>
